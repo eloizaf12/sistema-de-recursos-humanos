@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar Avaliações de Desempenho</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <script src="/js/menu.js"></script>
+</head>
+<body>
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+
+    <h1>LISTAR AVALIAÇÕES DE DESEMPENHO</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Funcionário</th>
+                <th>Data da Avaliação</th>
+                <th>Avaliador</th>
+                <th>Nota</th>
+                <th>Comentários</th>
+                <th>Status</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="avaliacao : ${avaliacoes}">
+                <td th:text="${avaliacao.funcionario.nome}"></td>
+                <td th:text="${#dates.format(avaliacao.data_avaliacao, 'dd/MM/yyyy')}"></td>
+                <td th:text="${avaliacao.avaliador}"></td>
+                <td th:text="${avaliacao.nota}"></td>
+                <td th:text="${avaliacao.comentarios}"></td>
+                <td th:text="${avaliacao.status}"></td>
+                <td>
+                    <a th:href="@{'/avaliacao/edit/' + ${avaliacao.id}}">Editar</a> |
+                    <a th:href="@{'/avaliacao/delete/' + ${avaliacao.id}}" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

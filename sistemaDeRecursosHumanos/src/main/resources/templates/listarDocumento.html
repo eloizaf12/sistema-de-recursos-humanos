@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listar Documentos Pessoais</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <script src="/js/menu.js"></script>
+</head>
+<body>
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+
+    <h1>LISTAR DOCUMENTOS PESSOAIS</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Funcionário</th>
+                <th>CPF</th>
+                <th>RG</th>
+                <th>Título de Eleitor</th>
+                <th>Carteira de Trabalho</th>
+                <th>Data Emissão RG</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="doc : ${documentos}">
+                <td th:text="${doc.funcionario.nome}"></td>
+                <td th:text="${doc.cpf}"></td>
+                <td th:text="${doc.rg}"></td>
+                <td th:text="${doc.titulo_eleitor}"></td>
+                <td th:text="${doc.carteira_trabalho}"></td>
+                <td th:text="${#dates.format(doc.data_emissao_rg, 'dd/MM/yyyy')}"></td>
+                <td>
+                    <a th:href="@{'/documento/edit/' + ${doc.id}}">Editar</a> |
+                    <a th:href="@{'/documento/delete/' + ${doc.id}}" onclick="return confirm('Tem certeza que deseja excluir?')">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

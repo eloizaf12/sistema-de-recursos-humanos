@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro Documento Pessoal</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+    <script src="/js/menu.js"></script>
+</head>
+<body>
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+
+    <div class="form-header">
+        <h1>Cadastro de Documento Pessoal</h1>
+    </div>
+
+    <form th:action="@{/documento/save}" th:object="${documentoPessoal}" method="post">
+        <div th:insert="fragments/formDocumento :: formDocumento"></div>
+
+        <div class="button-container">
+            <button type="submit">Salvar</button>
+            <button type="button" onclick="window.location.href='/documento/list'">Cancelar</button>
+        </div>
+    </form>
+</body>
+</html>

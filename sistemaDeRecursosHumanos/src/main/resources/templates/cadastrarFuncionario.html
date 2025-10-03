@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Avaliação de Desempenho</title>
+    <link rel="stylesheet" th:href="@{/css/menu.css}">
+</head>
+<body>
+    <div th:insert="fragments/barraNavegacao :: navbar"></div>
+
+    <div class="form-header">
+        <h1>Editar Avaliação de Desempenho</h1>
+    </div>
+
+    <form th:action="@{/avaliacao/edit}" th:object="${avaliacao}" method="post">
+        <!-- Campo oculto para o ID -->
+        <input type="hidden" id="idId" th:field="*{id}" />
+
+        <div th:insert="fragments/formAvaliacao :: formAvaliacao"></div>
+
+        <div class="button-container">
+            <button type="submit">Salvar</button>
+            <button type="button" onclick="window.location.href='/avaliacao/list'">Cancelar</button>
+        </div>
+    </form>
+</body>
+</html>

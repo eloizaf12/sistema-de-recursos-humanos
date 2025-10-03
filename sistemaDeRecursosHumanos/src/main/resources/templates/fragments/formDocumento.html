@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulário Documento</title>
+</head>
+<body>
+
+    <div th:fragment="formDocumento" class="form">
+        <label for="idCpf">CPF:</label>
+        <input type="text" id="idCpf" th:field="*{cpf}" placeholder="Informe o CPF" required/>
+        <br>
+
+        <label for="idRg">RG:</label>
+        <input type="text" id="idRg" th:field="*{rg}" placeholder="Informe o RG" required/>
+        <br>
+
+        <label for="idTituloEleitor">Título de Eleitor:</label>
+        <input type="text" id="idTituloEleitor" th:field="*{titulo_eleitor}" placeholder="Informe o título de eleitor"/>
+        <br>
+
+        <label for="idCarteiraTrabalho">Carteira de Trabalho:</label>
+        <input type="text" id="idCarteiraTrabalho" th:field="*{carteira_trabalho}" placeholder="Informe a carteira de trabalho"/>
+        <br>
+
+        <label for="idDataEmissaoRg">Data de Emissão do RG:</label>
+        <input type="date" id="idDataEmissaoRg" th:field="*{data_emissao_rg}" required/>
+        <br>
+    </div>
+
+</body>
+</html>

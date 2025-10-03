@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>barra navegação Fragment</title>
+</head>
+<body>
+    <div th:fragment="navbar" class="menu">
+        <div class="sidenav">
+            <a href="/">Início</a>
+
+            <!-- Funcionários -->
+            <button class="dropdown-btn">Funcionários &#x25BC;</button>
+            <div class="dropdown-container">
+                <a th:href="@{/funcionario/form}">Cadastrar</a>
+                <a th:href="@{/funcionario/list}">Listar</a>
+            </div>
+
+            <!-- Documentos -->
+            <button class="dropdown-btn">Documentos &#x25BC;</button>
+            <div class="dropdown-container">
+                <a th:href="@{/documento/form}">Cadastrar</a>
+                <a th:href="@{/documento/list}">Listar</a>
+            </div>
+
+            <!-- Avaliações -->
+            <button class="dropdown-btn">Avaliações &#x25BC;</button>
+            <div class="dropdown-container">
+                <a th:href="@{/avaliacao/form}">Cadastrar</a>
+                <a th:href="@{/avaliacao/list}">Listar</a>
+            </div>
+        </div>
+
+        <!-- Script para dropdown -->
+        <script th:src="@{/js/menu.js}"></script>
+
+        <!-- Mensagem -->
+        <div th:insert="~{fragments/mensagem :: message}"></div>
+    </div>
+</body>
+</html>
